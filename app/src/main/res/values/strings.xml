@@ -197,4 +197,21 @@
     <string name="ha_all_off_count">%1$d on</string>
     <string name="ha_brightness">Brightness</string>
     <string name="ha_temperature">Temperature</string>
+    <string name="replace_home_label">Replace stock Home</string>
+    <string name="replace_home_state">Replace stock Home: %1$s</string>
+    <string name="replace_home_hint">Sends the stock launcher\'s home screen back to this launcher without disabling anything. Needs the accessibility service.</string>
+    <string name="replace_home_needs_access">Turn on the accessibility service for this launcher so the redirect can work. From a computer: adb shell settings put secure enabled_accessibility_services %1$s</string>
+    <string name="replace_home_open_access">Open accessibility settings</string>
+    <string name="home_status">Home status and adb commands</string>
+    <string name="stock_home_none">No stock launcher found</string>
+    <string name="stock_home_active">active</string>
+    <string name="stock_home_disabled">disabled</string>
+    <string name="stock_home_report_home">Current Home: %1$s</string>
+    <string name="stock_home_report_stock">Stock launcher: %1$s</string>
+    <string name="stock_home_report_redirect">Replace stock Home: %1$s</string>
+    <string name="stock_home_report_access">Accessibility service: %1$s</string>
+    <string name="stock_home_adb_access">Enable the accessibility service:</string>
+    <string name="stock_home_adb_disable">Disable the stock launcher (optional, adb only):</string>
+    <string name="stock_home_adb_restore">Restore it:</string>
+    <string name="stock_home_warning">Disabling the stock launcher is a system change that only adb can make. On some TVs Home then falls to a blank setup screen: keep adb access ready to restore it.</string>
 </resources>

@@ -157,4 +157,21 @@
     <string name="ha_all_off_count">%1$d encendidos</string>
     <string name="ha_brightness">Brillo</string>
     <string name="ha_temperature">Temperatura</string>
+    <string name="replace_home_label">Reemplazar el Home del sistema</string>
+    <string name="replace_home_state">Reemplazar el Home del sistema: %1$s</string>
+    <string name="replace_home_hint">Envía de vuelta a este lanzador la pantalla de inicio del lanzador original, sin desactivar nada. Necesita el servicio de accesibilidad.</string>
+    <string name="replace_home_needs_access">Activa el servicio de accesibilidad de este lanzador para que la redirección funcione. Desde un ordenador: adb shell settings put secure enabled_accessibility_services %1$s</string>
+    <string name="replace_home_open_access">Abrir ajustes de accesibilidad</string>
+    <string name="home_status">Estado del Home y comandos adb</string>
+    <string name="stock_home_none">No se encontró un lanzador original</string>
+    <string name="stock_home_active">activo</string>
+    <string name="stock_home_disabled">desactivado</string>
+    <string name="stock_home_report_home">Home actual: %1$s</string>
+    <string name="stock_home_report_stock">Lanzador original: %1$s</string>
+    <string name="stock_home_report_redirect">Reemplazar Home: %1$s</string>
+    <string name="stock_home_report_access">Servicio de accesibilidad: %1$s</string>
+    <string name="stock_home_adb_access">Activar el servicio de accesibilidad:</string>
+    <string name="stock_home_adb_disable">Desactivar el lanzador original (opcional, solo adb):</string>
+    <string name="stock_home_adb_restore">Restaurarlo:</string>
+    <string name="stock_home_warning">Desactivar el lanzador original es un cambio de sistema que solo adb puede hacer. En algunos televisores Home cae entonces en una pantalla de configuración en blanco: ten adb a mano para restaurarlo.</string>
 </resources>

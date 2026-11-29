@@ -31,6 +31,7 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView themeChoice;
     private TextView soundsChoice;
     private TextView continueChoice;
+    private TextView replaceHomeChoice;
     private TextView plexChoice;
     private volatile boolean plexPolling;
     private TextView animationsChoice;
@@ -183,6 +184,31 @@ public final class LauncherSettingsActivity extends Activity {
             Toast.makeText(this, R.string.home_settings_help, Toast.LENGTH_LONG).show();
             open(new Intent(Settings.ACTION_HOME_SETTINGS));
         });
+        replaceHomeChoice = findViewById(R.id.replaceHomeChoice);
+        replaceHomeChoice.setOnClickListener(v -> {
+            boolean on = !StockHome.enabled(this);
+            if (on && StockHome.detect(this).isEmpty()) {
+                Toast.makeText(this, R.string.stock_home_none, Toast.LENGTH_LONG).show();
+                return;
+            }
+            StockHome.setEnabled(this, on);
+            changed();
+            refresh();
+            if (on && !StockHome.accessibilityOn(this)) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.replace_home_label)
+                        .setMessage(getString(R.string.replace_home_needs_access, getPackageName() + "/.HomeKeyService"))
+                        .setPositiveButton(R.string.replace_home_open_access,
+                                (d, w) -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            }
+        });
+        findViewById(R.id.homeStatusChoice).setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setTitle(R.string.home_status)
+                .setMessage(StockHome.report(this))
+                .setPositiveButton(android.R.string.ok, null)
+                .show());
         findViewById(R.id.tvSettingsChoice).setOnClickListener(v ->
                 open(SystemSettings.intent(this, Settings.ACTION_SETTINGS)));
         refresh();
@@ -396,6 +422,8 @@ public final class LauncherSettingsActivity extends Activity {
                         : wallpaperCurrent != null ? wallpaperCurrent
                         : getString(R.string.wallpaper_theme_default)));
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
+        replaceHomeChoice.setText(getString(R.string.replace_home_state,
+                getString(StockHome.enabled(this) ? R.string.on : R.string.off)));
         followThemeChoice.setSelected(!hasOnTvChoices());
     }
 

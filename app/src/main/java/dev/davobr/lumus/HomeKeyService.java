@@ -113,6 +113,12 @@ public class HomeKeyService extends AccessibilityService {
         unlockReceiver = null;
     }
 
+    /** Re-reads the config of the bound service, e.g. after the Replace Home switch changes. */
+    static void reloadConfig() {
+        HomeKeyService service = running;
+        if (service != null) service.loadConfig();
+    }
+
     /** The opt-in broadcast: arm this binding now, or drop the receiver if the opt-in was turned off. */
     static void applyStandbyOptIn() {
         HomeKeyService service = running;
