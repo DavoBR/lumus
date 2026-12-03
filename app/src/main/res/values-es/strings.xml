@@ -137,8 +137,9 @@
     <string name="plex_unlink_question">¿Desconectar esta TV de tu cuenta de Plex?</string>
     <string name="plex_unlink">Desconectar</string>
     <string name="ha_title">Casa</string>
-    <string name="ha_hint">OK enciende/apaga · mantén OK en una luz o el aire para brillo, temperatura y modo</string>
+    <string name="ha_hint">OK enciende/apaga · mantén OK en una luz o el aire para brillo, temperatura y modo · Sala con estrella: mantén OK sobre una sala de la lista</string>
     <string name="ha_loading">Cargando…</string>
+    <string name="ha_favorite_set">Favorita: %1$s</string>
     <string name="ha_error">No se pudo contactar con Home Assistant</string>
     <string name="ha_not_configured">Home Assistant no está configurado</string>
     <string name="ha_on">Encendido</string>

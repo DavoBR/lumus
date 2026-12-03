@@ -34,14 +34,21 @@ import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 
 /**
- * "Casa": Home Assistant on the TV. The bedroom first (its lights and air conditioner), then every other area with
+ * "Casa": Home Assistant on the TV. The favorite area first, starred (bedroom by default, hold OK on an area to change it) (its lights and air conditioner), then every other area with
  * its lights, switches, climate, fans, covers and media players. OK switches, ◀ ▶ dims a light or moves the air
  * conditioner's set temperature, holding OK (or Menu) on the air conditioner picks its mode. Locks and cameras are
  * never offered. States are read every 3 seconds while the screen is open.
  */
 public class HomeActivity extends Activity {
 
-    static final String FAVORITE_AREA = "bedroom";
+    static final String DEFAULT_FAVORITE_AREA = "bedroom";
+    private static final String PREF_FAVORITE_AREA = "favorite_area";
+
+    /** The area shown first with a star; picked by holding OK on an area (the bedroom until then). */
+    private String favoriteArea() {
+        return getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE)
+                .getString(PREF_FAVORITE_AREA, DEFAULT_FAVORITE_AREA);
+    }
     private static final long POLL_MS = 3000;
     /** Pseudo tile in the bedroom: switches off its lights and air conditioner. */
     private static final String ALL_OFF = "_all_off";
@@ -204,7 +211,7 @@ public class HomeActivity extends Activity {
         areaList.removeAllViews();
         for (final Area a : areas) {
             final TextView t = new TextView(this);
-            t.setText(FAVORITE_AREA.equals(a.id) ? "★  " + a.name : a.name);
+            t.setText(favoriteArea().equals(a.id) ? "★  " + a.name : a.name);
             t.setTextSize(17);
             t.setTextColor(0xCCFFFFFF);
             t.setPadding(dp(18), dp(12), dp(18), dp(12));
@@ -223,6 +230,15 @@ public class HomeActivity extends Activity {
                 }
             });
             t.setOnClickListener(v -> focusGrid());
+            t.setOnLongClickListener(v -> {
+                if (!favoriteArea().equals(a.id)) {
+                    getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).edit()
+                            .putString(PREF_FAVORITE_AREA, a.id).apply();
+                    status.setText(getString(R.string.ha_favorite_set, a.name));
+                    io.execute(this::loadAreas);
+                }
+                return true;
+            });
             t.setOnKeyListener((v, key, ev) -> {
                 if (ev.getAction() == KeyEvent.ACTION_DOWN && key == KeyEvent.KEYCODE_DPAD_RIGHT) {
                     focusGrid();
@@ -292,8 +308,8 @@ public class HomeActivity extends Activity {
                 }
                 a.entities.removeAll(dupes);
                 if (a.entities.isEmpty()) continue;
-                if (FAVORITE_AREA.equals(a.id)) a.entities.add(0, ALL_OFF);
-                if (FAVORITE_AREA.equals(a.id)) list.add(0, a);
+                if (favoriteArea().equals(a.id)) a.entities.add(0, ALL_OFF);
+                if (favoriteArea().equals(a.id)) list.add(0, a);
                 else list.add(a);
             }
             refreshStatesNow();
@@ -312,6 +328,7 @@ public class HomeActivity extends Activity {
             main.post(() -> {
                 areas.clear();
                 areas.addAll(list);
+                current = null;
                 status.setText("");
                 showAreas();
                 if (!areas.isEmpty()) select(areas.get(0));

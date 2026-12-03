@@ -177,8 +177,9 @@
     <string name="plex_unlink_question">Disconnect this TV from your Plex account?</string>
     <string name="plex_unlink">Disconnect</string>
     <string name="ha_title">Home</string>
-    <string name="ha_hint">OK switches · hold OK on a light or the AC for brightness, temperature and mode</string>
+    <string name="ha_hint">OK switches · hold OK on a light or the AC for brightness, temperature and mode · Starred room: hold OK on a room in the list</string>
     <string name="ha_loading">Loading…</string>
+    <string name="ha_favorite_set">Favorite: %1$s</string>
     <string name="ha_error">Could not reach Home Assistant</string>
     <string name="ha_not_configured">Home Assistant is not set up</string>
     <string name="ha_on">On</string>
